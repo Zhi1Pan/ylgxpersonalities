@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>你的2026年度"精神状态"体检表</title>
+  <title>2026 年度"观心"档案｜ZJU 以理观心 · 十周年跨年特别企划</title>
+  <meta property="og:title" content='2026 年度"观心"档案｜你的年度状态代码是什么？' />
+  <meta property="og:description" content='翻开 2026 记忆相册，1 分钟查收你的年度状态代码 && 2027 观心处方！内含十周年隐藏彩蛋。' />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📋</text></svg>" />
   <style>
     :root {
       --bg: #f6faf6;
@@ -14,6 +17,9 @@
       --soft: #edf6ef;
       --accent: #6c8d71;
       --accent-strong: #4d6a53;
+      --gold: #b98a2f;
+      --gold-soft: #faf3df;
+      --gold-line: #e7d3a2;
       --shadow: 0 16px 40px rgba(47, 73, 55, 0.08);
       --radius: 22px;
     }
@@ -40,6 +46,8 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
     }
+
+    h1, h2, h3, h4, p { margin: 0; }
 
     .hero {
       padding: 28px;
@@ -73,21 +81,6 @@
       margin-bottom: 16px;
     }
 
-    h1, h2, h3, p { margin: 0; }
-    .hero h1 {
-      font-size: clamp(28px, 5vw, 52px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      max-width: 680px;
-    }
-    .hero .sub {
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.75;
-      max-width: 720px;
-    }
-
     .hero-minimal {
       min-height: 48vh;
       display: flex;
@@ -98,14 +91,43 @@
       padding: 42px 20px;
     }
     .hero-minimal::after { display: none; }
-    .hero-minimal h1 {
-      max-width: none;
-      margin: 0;
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
     }
-    .hero-minimal .sub {
+    .hero .sub {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
       max-width: 640px;
-      margin-left: auto;
-      margin-right: auto;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 7px 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--accent-strong);
+    }
+    .secret-line {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
     }
 
     button {
@@ -114,44 +136,47 @@
       transition: transform .16s ease, box-shadow .16s ease, opacity .16s ease;
       font: inherit;
     }
-
     button:hover { transform: translateY(-1px); }
     button:disabled { cursor: not-allowed; opacity: 0.55; transform: none; }
 
     .btn-primary {
       background: var(--accent-strong);
       color: #fff;
-      padding: 14px 20px;
+      padding: 14px 24px;
       border-radius: 14px;
       box-shadow: 0 12px 30px rgba(77, 106, 83, 0.18);
       font-weight: 700;
+      font-size: 16px;
     }
-
     .btn-secondary {
       background: #fff;
       color: var(--accent-strong);
-      padding: 14px 20px;
+      padding: 13px 20px;
       border-radius: 14px;
       border: 1px solid var(--line);
       font-weight: 700;
+    }
+    .btn-link {
+      background: none;
+      color: var(--muted);
+      padding: 10px 6px;
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 22px;
-    }
-    .hero-actions-single {
+      margin-top: 26px;
       justify-content: center;
-      margin-top: 28px;
     }
 
     .screen { display: none; }
     .screen.active { display: block; }
 
-    .test-wrap,
-    .result-wrap {
+    .test-wrap {
       margin-top: 22px;
       padding: 22px;
     }
@@ -164,17 +189,15 @@
       margin-bottom: 18px;
       flex-wrap: wrap;
     }
-
     .progress {
       flex: 1;
-      min-width: 240px;
+      min-width: 220px;
       height: 10px;
       background: #edf3ee;
       border-radius: 999px;
       overflow: hidden;
       position: relative;
     }
-
     .progress > span {
       display: block;
       width: 0;
@@ -183,35 +206,39 @@
       border-radius: inherit;
       transition: width .22s ease;
     }
-
     .progress-text {
       color: var(--muted);
       font-size: 13px;
       white-space: nowrap;
     }
 
-    .question-list {
-      display: grid;
-      gap: 16px;
-    }
-
-    .question {
+    .qcard {
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 18px;
+      padding: 20px;
       background: linear-gradient(180deg, #ffffff, #fbfdfb);
+      animation: fadeUp .3s ease;
+    }
+    .qcard.mystery-card {
+      border-style: dashed;
+      border-color: #c3d8c8;
+      background: linear-gradient(180deg, #ffffff, #f7fbf8);
     }
 
-    .question-meta {
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       color: var(--muted);
       font-size: 12px;
     }
-
     .badge {
       display: inline-flex;
       align-items: center;
@@ -220,48 +247,101 @@
       padding: 6px 10px;
       background: var(--soft);
       border: 1px solid var(--line);
+      color: var(--accent-strong);
+      font-weight: 700;
     }
+    .q-counter { white-space: nowrap; }
 
-    .question-title {
+    .q-title {
       font-size: 16px;
-      line-height: 1.7;
-      white-space: pre-wrap;
+      line-height: 1.75;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .q-title-mystery {
+      font-size: 26px;
+      text-align: center;
+      margin-top: 6px;
+    }
+    .q-sub {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      text-align: center;
     }
 
     .options {
       display: grid;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
+    .options.locked { pointer-events: none; }
 
-    .option {
+    .option-btn {
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      padding: 14px 14px;
+      width: 100%;
+      text-align: left;
+      padding: 14px;
       border-radius: 14px;
       border: 1px solid var(--line);
       background: #fff;
-      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease, box-shadow .16s ease;
     }
-
-    .option:hover {
+    .option-btn:hover {
       border-color: #bcd0c1;
       background: #f8fcf9;
     }
-
-    .option input {
-      margin-top: 3px;
-      accent-color: var(--accent-strong);
-      transform: scale(1.1);
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: #f2f8f3;
+      box-shadow: 0 6px 16px rgba(77, 106, 83, 0.12);
+    }
+    .option-btn .opt-letter {
       flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--accent-strong);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      margin-top: 1px;
+      transition: background .16s ease, color .16s ease;
+    }
+    .option-btn.selected .opt-letter {
+      background: var(--accent-strong);
+      color: #fff;
+      border-color: var(--accent-strong);
+    }
+    .option-btn .opt-text {
+      flex: 1;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: #304034;
     }
 
-    .option-code {
-      font-weight: 800;
+    .mystery-card .option-btn { border-style: dashed; }
+    .mystery-card .option-btn:hover { border-style: solid; }
+    .mystery-card .option-btn.selected { border-style: solid; }
+
+    .q-reaction {
+      display: none;
+      margin-top: 16px;
+      text-align: center;
+      font-weight: 700;
       color: var(--accent-strong);
-      min-width: 22px;
+      font-size: 15px;
+      line-height: 1.7;
+      animation: fadeUp .3s ease;
     }
+    .q-reaction.show { display: block; }
 
     .actions-bottom {
       display: flex;
@@ -270,203 +350,255 @@
       gap: 12px;
       flex-wrap: wrap;
       margin-top: 18px;
-      padding-top: 6px;
     }
 
-    .hint {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
+    /* ===== 结果海报 ===== */
+    .result-wrap {
+      max-width: 620px;
+      margin: 22px auto 0;
     }
 
-    .result-layout {
-      display: grid;
-      gap: 18px;
-    }
-
-    .result-hero {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .poster-box, .type-box, .analysis-box, .advice-box, .note-box {
+    .poster {
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      background: linear-gradient(180deg, #ffffff, #fbfdfb);
-    }
-
-    .poster-box {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      min-height: 260px;
-      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #ffffff, #f7fbf8);
+      box-shadow: var(--shadow);
+      padding: 24px 22px 20px;
       position: relative;
-      background:
-        radial-gradient(circle at top right, rgba(127,165,134,0.16), rgba(127,165,134,0) 40%),
-        linear-gradient(180deg, #ffffff, #f7fbf8);
+      overflow: hidden;
+      animation: fadeUp .4s ease;
     }
-    .poster-box::after {
+    .poster::after {
       content: "";
       position: absolute;
       right: -46px;
       bottom: -46px;
-      width: 140px;
-      height: 140px;
+      width: 150px;
+      height: 150px;
       border-radius: 50%;
-      background: linear-gradient(180deg, rgba(127,165,134,0.12), rgba(127,165,134,0.01));
+      background: linear-gradient(180deg, rgba(127, 165, 134, 0.12), rgba(127, 165, 134, 0.01));
       pointer-events: none;
     }
-    .poster-emoji {
-      font-size: 84px;
-      line-height: 1.1;
-      position: relative;
-      z-index: 1;
+    .poster.gold {
+      border: 1.5px solid var(--gold-line);
+      background: linear-gradient(160deg, #fffdf5, #fdf3d7);
+      box-shadow: 0 16px 40px rgba(185, 138, 47, 0.18);
     }
-    .poster-code {
-      margin-top: 14px;
-      font-size: 13px;
-      color: var(--accent-strong);
-      letter-spacing: .1em;
-      font-weight: 800;
-      position: relative;
-      z-index: 1;
+    .poster.gold::after {
+      background: linear-gradient(180deg, rgba(232, 200, 120, 0.25), rgba(232, 200, 120, 0.02));
+    }
+    .poster.bug {
+      border-style: dashed;
     }
 
-    .type-kicker {
-      font-size: 12px;
-      color: var(--accent-strong);
-      margin-bottom: 8px;
-      letter-spacing: .06em;
-    }
-    .type-name {
-      font-size: clamp(30px, 5vw, 48px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-    }
-    .type-subname {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-    .match {
-      margin-top: 18px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border-radius: 999px;
-      padding: 10px 14px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      color: var(--accent-strong);
-      font-weight: 700;
-      font-size: 14px;
-      line-height: 1.4;
-    }
-
-    .analysis-box h3, .advice-box h3, .note-box h3 {
-      font-size: 16px;
-      margin-bottom: 12px;
-    }
-    .analysis-box p {
-      margin: 0;
-      color: #304034;
-      font-size: 15px;
-      line-height: 1.9;
-      white-space: pre-wrap;
-    }
-
-    .advice-list {
-      display: grid;
-      gap: 10px;
-    }
-    .advice-item {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 14px;
-      background: #fff;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .advice-tag {
-      flex-shrink: 0;
-      font-size: 12px;
-      font-weight: 800;
-      border-radius: 999px;
-      padding: 5px 10px;
-      white-space: nowrap;
-    }
-    .advice-tag.good { background: #eaf6ee; color: #3e7a4f; border: 1px solid #cfe6d6; }
-    .advice-tag.bad { background: #fbf0f0; color: #b05555; border: 1px solid #f0d8d8; }
-    .advice-item span:last-child {
-      color: #304034;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .note-box p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .result-actions {
+    .poster-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-top: 22px;
+      position: relative;
+      z-index: 1;
+    }
+    .poster-brand {
+      font-size: 12px;
+      letter-spacing: .12em;
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+    .poster.gold .poster-brand { color: #8a6420; }
+    .poster-pill {
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      color: var(--accent-strong);
+      letter-spacing: .04em;
+    }
+    .poster.gold .poster-pill {
+      background: var(--gold-soft);
+      border-color: var(--gold-line);
+      color: var(--gold);
     }
 
-    .tie-box {
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 20px;
-      background: linear-gradient(180deg, #ffffff, #fbfdfb);
+    .poster-emoji {
+      font-size: 66px;
+      line-height: 1.1;
       text-align: center;
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
     }
-    .tie-box h3 { font-size: 18px; margin-bottom: 8px; }
-    .tie-box p {
+    .poster-kicker {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 12px;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-      margin-bottom: 16px;
+      letter-spacing: .1em;
     }
-    .tie-choices {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
+    .poster.gold .poster-kicker { color: #a07f2f; font-weight: 700; }
+    .poster-code {
+      text-align: center;
+      font-size: clamp(42px, 11vw, 60px);
+      font-weight: 900;
+      letter-spacing: .04em;
+      color: var(--accent-strong);
+      line-height: 1.1;
       margin-top: 6px;
+      font-family: "SF Mono", "Cascadia Code", Consolas, "PingFang SC", monospace;
+      position: relative;
+      z-index: 1;
     }
-    .tie-choice {
+    .poster.gold .poster-code { color: #8a6420; }
+    .poster-chip {
+      display: table;
+      margin: 10px auto 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 5px 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      color: var(--accent-strong);
+      letter-spacing: .08em;
+      position: relative;
+      z-index: 1;
+    }
+    .poster.gold .poster-chip {
+      background: var(--gold-soft);
+      border-color: var(--gold-line);
+      color: var(--gold);
+    }
+
+    .poster-name {
+      text-align: center;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .pn-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .1em;
+      margin-bottom: 4px;
+    }
+    .poster-name-text {
+      font-size: clamp(22px, 5.5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .poster.gold .poster-name-text { color: #7a5a1c; }
+
+    .poster-sec {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.75);
+      position: relative;
+      z-index: 1;
+    }
+    .poster-sec h4 {
+      font-size: 13px;
+      color: var(--accent-strong);
+      margin-bottom: 8px;
+      letter-spacing: .04em;
+    }
+    .poster.gold .poster-sec h4 { color: var(--gold); }
+    .poster-sec p {
+      margin: 0;
+      color: #304034;
+      font-size: 14.5px;
+      line-height: 1.9;
+    }
+    .poster-sec.rx { background: var(--soft); border-color: #cfe3d5; }
+    .poster.gold .poster-sec.rx {
+      background: var(--gold-soft);
+      border-color: var(--gold-line);
+    }
+
+    .poster-guide {
+      margin-top: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .qr-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    /* 上线前：把 .qr-ph 换成真实二维码图片，例如：
+       <img class="qr-img" src="image/qrcode.png" alt="ZJU以理观心公众号二维码" /> */
+    .qr-ph {
+      width: 68px;
+      height: 68px;
+      border: 1px dashed #b9cdbf;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+      background: #fbfdfb;
+      flex-shrink: 0;
+    }
+    .qr-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+    }
+    .qr-text {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .result-actions {
+      margin-top: 20px;
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+    }
+    .share-hint {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .note-box {
+      margin-top: 16px;
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 18px 12px;
+      padding: 14px 16px;
       background: #fff;
-      cursor: pointer;
-      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
       text-align: center;
     }
-    .tie-choice:hover {
-      transform: translateY(-2px);
-      border-color: #bcd0c1;
-      box-shadow: 0 10px 24px rgba(47, 73, 55, 0.08);
+    .note-box p {
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.8;
     }
-    .tie-choice .tie-emoji { font-size: 40px; display: block; margin-bottom: 8px; }
-    .tie-choice .tie-name { font-weight: 800; font-size: 15px; color: var(--text); }
-    .tie-choice .tie-count { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
 
     .footer-note {
-      margin-top: 16px;
+      margin-top: 20px;
       color: var(--muted);
       font-size: 12px;
       line-height: 1.7;
@@ -474,16 +606,13 @@
     }
     .footer-note a { color: var(--accent-strong); }
 
-    @media (max-width: 860px) {
-      .result-hero { grid-template-columns: 1fr; }
-    }
-
     @media (max-width: 600px) {
       .shell { padding: 14px 12px 42px; }
-      .hero, .test-wrap, .result-wrap { padding: 16px; }
-      .hero h1 { font-size: 32px; }
-      .question-title { font-size: 15px; }
-      .poster-emoji { font-size: 64px; }
+      .hero, .test-wrap { padding: 16px; }
+      .hero h1 { font-size: 30px; }
+      .q-title { font-size: 15px; }
+      .poster { padding: 20px 16px 16px; }
+      .poster-emoji { font-size: 56px; }
     }
   </style>
 </head>
@@ -491,11 +620,16 @@
   <div class="shell">
     <section id="intro" class="screen active">
       <div class="hero card hero-minimal">
-        <div class="eyebrow">📋 年度体检 · 精神科</div>
-        <h1>你的2026年度<br>"精神状态"体检表</h1>
-        <p class="sub">2026年的进度条只剩最后一点。回首这一年，你是情绪稳定得像个AI，还是精神状态遥遥领先？<br>别想太多，凭第一直觉完成以下4道题，查收你的2026年度人格鉴定报告。</p>
-        <div class="hero-actions hero-actions-single">
-          <button id="startBtn" class="btn-primary">开始体检</button>
+        <div class="eyebrow">📋 以理观心 · 十周年跨年特别企划</div>
+        <h1>2026 年度"观心"档案</h1>
+        <p class="sub">翻开 2026 记忆相册，1 分钟查收你的年度状态代码 && 2027 观心处方！！</p>
+        <div class="hero-meta">
+          <span class="chip">📝 共 11 题 · 约 1.5 分钟</span>
+          <span class="chip">🥚 内含 2 个隐藏彩蛋</span>
+        </div>
+        <p class="secret-line">量表编号：YLGX-10 · 第十版 · 内部资料 · 阅后即焚</p>
+        <div class="hero-actions">
+          <button id="startBtn" class="btn-primary">开始翻档案 📂</button>
         </div>
       </div>
     </section>
@@ -504,157 +638,200 @@
       <div class="test-wrap card">
         <div class="topbar">
           <div class="progress"><span id="progressBar"></span></div>
-          <div class="progress-text" id="progressText">0 / 4</div>
+          <div class="progress-text" id="progressText">灵魂拷问进度 0 / 11</div>
         </div>
 
-        <div id="questionList" class="question-list"></div>
+        <div id="qcardWrap"></div>
 
         <div class="actions-bottom">
-          <div class="hint" id="testHint">4道全选完才会放行。凭第一直觉，别纠结。</div>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <button id="backIntroBtn" class="btn-secondary">返回首页</button>
-            <button id="submitBtn" class="btn-primary" disabled>提交并查看报告</button>
-          </div>
+          <button id="prevBtn" class="btn-secondary">← 上一题</button>
+          <button id="homeBtn" class="btn-link">退出测试</button>
         </div>
       </div>
     </section>
 
     <section id="result" class="screen">
-      <div class="result-wrap card">
-        <div class="result-layout">
-          <div class="result-hero">
-            <div class="poster-box" id="posterBox">
-              <div class="poster-emoji" id="posterEmoji">🧠</div>
-              <div class="poster-code" id="posterCode">选A最多</div>
-            </div>
-
-            <div class="type-box">
-              <div class="type-kicker" id="resultModeKicker">你的2026年度人格鉴定</div>
-              <div class="type-name" id="resultTypeName">"以理"探路者</div>
-              <div class="match" id="matchBadge">A × 0 次</div>
-              <div class="type-subname" id="resultTypeSub">当前精神状态：冰冷的机器，毫无感情的DDL杀手。</div>
-            </div>
-          </div>
-
-          <div class="analysis-box">
-            <h3>人格侧写</h3>
-            <p id="resultDesc"></p>
-          </div>
-
-          <div class="advice-box">
-            <h3>2027年度医嘱</h3>
-            <div class="advice-list" id="adviceList"></div>
-          </div>
-
-          <div class="note-box">
-            <h3>友情提示</h3>
-            <p id="funNote">本测试仅供娱乐，别拿它当诊断、面试、相亲、分手、招魂、算命或人生判决书。</p>
-          </div>
-        </div>
-
+      <div class="result-wrap">
+        <div id="posterWrap"></div>
         <div class="result-actions">
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <button id="restartBtn" class="btn-secondary">重新体检</button>
+          <div class="share-hint">📸 长按截图保存你的年度档案，然后 @ 那个和你完全相反的人，看看 TA 是什么代码！</div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+            <button id="restartBtn" class="btn-secondary">再测一次</button>
             <button id="toTopBtn" class="btn-primary">回到首页</button>
           </div>
+        </div>
+        <div class="note-box">
+          <p>本测试仅供娱乐，别拿它当诊断、面试、相亲、分手、招魂、算命或人生判决书。<br>（本量表未通过伦理审查——因为它只是跨年的一个小玩笑。）</p>
         </div>
       </div>
     </section>
 
     <div class="footer-note">
-      页面样式基于开源项目 <a href="https://github.com/UnluckyNinja/SBTI-test" target="_blank" rel="noopener noreferrer">SBTI-test</a>（原作者 B站@蛆肉儿串儿）修改
+      ZJU 以理观心 · 十周年跨年特别企划<br>
+      页面灵感源自开源项目 <a href="https://github.com/UnluckyNinja/SBTI-test" target="_blank" rel="noopener noreferrer">SBTI-test</a>（原作者 B站@蛆肉儿串儿）
     </div>
   </div>
 
   <script>
-    const questions = [
+    // ============ 问卷数据 ============
+    // value：计分用（R/F、A/C、O/I）；Q10/Q11 的 value 就是选项字母本身
+    const QUESTIONS = [
       {
-        id: 'q1',
-        text: '深夜11点，导师/老师突然在群里发消息："明早9点前把修改版/最终版交给我"，你的第一反应是？',
+        id: 'q1', badge: '相册大起底',
+        text: '翻开 2026 年的手机相册，占内存最多的"神秘画面"其实是：',
         options: [
-          { letter: 'A', label: '大脑瞬间启动超频模式，打开备忘录，把剩下的9个小时精确规划到分钟。（理智防线坚不可摧）' },
-          { letter: 'B', label: '先在寝室里哀嚎五分钟，然后打开网易云播放"深夜赶稿专属歌单"，靠悲壮的BGM强行续命。（情绪流赶工达人）' },
-          { letter: 'C', label: '默默在心里敲碎一个木鱼，灌下一罐红牛/冰美式，键盘敲出火星子，主打一个"生死看淡，不服就干"。（极致行动派）' },
-          { letter: 'D', label: '掐指一算觉得今晚肯定写不完，索性先安心睡一觉，决定明早5点起来靠灵感"大力出奇迹"。（随遇而安的赌徒）' }
+          { letter: 'A', value: 'O', label: '和朋友聚餐干杯、旅行打卡、活动现场的大合照，热热闹闹一整年' },
+          { letter: 'B', value: 'I', label: '随手拍的晚霞与校园小猫、PPT/文献截图、以及一滑到底的表情包' }
         ]
       },
       {
-        id: 'q2',
-        text: '令人窒息的"小组作业"碰头会上，群里鸦雀无声，无人破冰，此时你会？',
+        id: 'q2', badge: '深夜时间线',
+        text: '回想 2026 年你熬过最晚的几个夜，通常是因为：',
         options: [
-          { letter: 'A', label: '直接开麦/发大段文字，扔出一个排版清晰的腾讯文档："大家看这样分工行不行？"（无情的推土机）' },
-          { letter: 'B', label: '发一个可爱的表情包试探，然后挨个私聊问大家最近是不是很忙、想选什么部分。（温柔的粘合剂）' },
-          { letter: 'C', label: '看着这群沉默的人，冷笑一声："算了，我来C"，一边在心里记仇，一边把核心工作全包了。（悲催的全能王者）' },
-          { letter: 'D', label: '突然突发奇想，抛出一个极其离谱但绝妙的脑洞："要不我们别按常规套路做，搞个大新闻？"（脱缰的创意野马）' }
+          { letter: 'A', value: 'A', label: '死磕 DDL、改论文、调代码或赶期末复习，全靠冰美式和意志力硬撑' },
+          { letter: 'B', value: 'C', label: '啥正事也没干，单纯舍不得结束这一天，刷手机放空到凌晨两点' }
         ]
       },
       {
-        id: 'q3',
-        text: '回顾你2026年的手机相册，占内存最多的大概率是？',
+        id: 'q3', badge: '聊天高频词',
+        text: '如果统计 2026 年微信聊天记录里发得最多的一句话，大概率是：',
         options: [
-          { letter: 'A', label: '密密麻麻的课件截图、文献重点、思维导图和各类DDL备忘录。（人类高质量学霸）' },
-          { letter: 'B', label: '治愈的晚霞、路边的流浪猫、和朋友吃的大餐，以及大段走心的聊天记录截图。（浪漫的生活观察家）' },
-          { letter: 'C', label: '各种奇奇怪怪的"发疯"表情包、凌晨的图书馆打卡照、以及黑眼圈自拍。（在破防与自愈中反复横跳）' },
-          { letter: 'D', label: '迷之视角的随手拍、不知所云的搞笑视频、尝试奇葩料理的记录。（精神状态领先时代的显眼包）' }
+          { letter: 'A', value: 'R', label: '"收到 / 没问题 / 我查一下怎么解决 / 稳妥"' },
+          { letter: 'B', value: 'F', label: '"救命啊 / 笑死我了 / 我真的会谢 / 抱抱你"' }
         ]
       },
       {
-        id: 'q4',
-        text: '如果给你的2026年选一个"年度解压方式"，你会投给？',
+        id: 'q4', badge: '年度快乐账单',
+        text: '2026 年让你觉得"这钱花得真值"的一笔消费，更偏向于：',
         options: [
-          { letter: 'A', label: '整理癖发作：把电脑桌面、文献文件夹、宿舍桌面收拾得像强迫症晚期，看着它们就爽了。' },
-          { letter: 'B', label: '赛博倾诉：找个树洞或者好朋友，彻夜长谈大哭一场，第二天起来又是一条好汉。' },
-          { letter: 'C', label: '物理消耗：去操场狂奔10圈、去健身房撸铁、或者疯狂打扫卫生，用肉体的疲惫掩盖精神的内耗。' },
-          { letter: 'D', label: '灵魂出窍：刷一些极其无脑的短视频，或者在B站看诸如"水母交配指南"等毫无用处的冷知识直到睡着。' }
+          { letter: 'A', value: 'A', label: '效率软件、资料课程、续命咖啡或实用装备，主打一个自我升级' },
+          { letter: 'B', value: 'C', label: '奶茶甜品、可爱周边、一场说走就走的短途摸鱼，主打一个情绪续命' }
+        ]
+      },
+      {
+        id: 'q5', badge: '卡壳复盘室',
+        text: '今年遇到最让你头疼的坎（卡壳的实验/难搞的任务/迷茫的选择），你最后是怎么跨过去的？',
+        options: [
+          { letter: 'A', value: 'R', label: '拉清单拆解、查攻略、翻经验帖，硬着头皮一步步把问题啃下来' },
+          { letter: 'B', value: 'F', label: '先找朋友疯狂吐槽或自己大哭一场，把委屈倒干净再擦干眼泪继续干' }
+        ]
+      },
+      {
+        id: 'q6', badge: '收藏夹考古',
+        text: '打开 2026 年各个 App 的收藏夹，躺得最多（哪怕吃灰）的是：',
+        options: [
+          { letter: 'A', value: 'O', label: '探店美食、Citywalk 路线、好玩的新去处，随时准备约人出发' },
+          { letter: 'B', value: 'I', label: '干货书单、心理科普、深夜治愈语录或独处听的纯音乐歌单' }
+        ]
+      },
+      {
+        id: 'q7', badge: '年度自救机制',
+        text: '2026 年遇到尴尬或受挫瞬间，你用得最顺手的"心理防线"是：',
+        options: [
+          { letter: 'A', value: 'R', label: '迅速理性复盘："这只是小概率事件，下次注意就行"' },
+          { letter: 'B', value: 'F', label: '启动自嘲模式：先把自己做成段子发给朋友笑完，尴尬就追不上我' }
+        ]
+      },
+      {
+        id: 'q8', badge: '年初 Flag 验收',
+        text: '翻出 2026 年初立下的计划表，年底此刻最真实的画面是：',
+        options: [
+          { letter: 'A', value: 'A', label: '打勾了一大半，哪怕有翻车的，也已经顺手把 2027 的新清单排满了' },
+          { letter: 'B', value: 'C', label: '早就忘了年初写了啥，但回头一看，意外收获了好多计划外的小确幸' }
+        ]
+      },
+      {
+        id: 'q9', badge: '2026 杀青照',
+        text: '如果给 2026 年的最后一天拍一张"杀青照"，你希望画面里是：',
+        options: [
+          { letter: 'A', value: 'O', label: '和喜欢的人碰杯、看烟花，在热闹的倒数声里大喊"新年快乐"' },
+          { letter: 'B', value: 'I', label: '一盏暖灯、一副耳机、一杯热饮，安静地和自己说一句"今年辛苦了"' }
+        ]
+      },
+      {
+        id: 'q10', badge: '反套路盲选', type: 'mystery',
+        title: '本题没有题目',
+        sub: '请用你 2026 年攒下来的全部直觉，盲选一个按钮：',
+        options: [
+          { letter: 'A', value: 'A', label: '点 A，把 2026 的所有水逆和烦恼一键清空' },
+          { letter: 'B', value: 'B', label: '点 B，把 2026 的所有好运和小确幸打包带进 2027' },
+          { letter: 'C', value: 'C', label: '我偏不按套路点，我就想看看点 C 会掉出什么彩蛋（触发隐藏分支前置条件）' }
+        ]
+      },
+      {
+        id: 'q11', badge: '跨年彩蛋',
+        text: '零点钟声响起前，"以理观心"往你的 2026 记忆胶囊里塞了一张纸条，你最想抽到哪一句？',
+        options: [
+          { letter: 'A', value: 'A', label: '"放心，你 2027 年的每一次认真尝试，都会迎来属于你的 p < 0.05（惊喜显著）！"' },
+          { letter: 'B', value: 'B', label: '"这一年辛苦了，2027 年允许你随时按下暂停键，不必时刻紧绷。"' },
+          { letter: 'C', value: 'C', label: '"嘘——你触发了以理观心十周年秘密暗号：谢谢你，在我们的第十年依然同行。"（配合 Q10 选 C 触发十周年限定彩蛋）' }
         ]
       }
     ];
 
-    const TYPE_LIBRARY = {
-      A: {
-        letter: 'A',
-        name: '"以理"探路者',
-        emoji: '🧠',
-        kicker: '你的2026年度人格鉴定',
-        state: '当前精神状态：冰冷的机器，毫无感情的DDL杀手。',
-        desc: '你的2026充满秩序感与逻辑美。当别人在兵荒马乱中崩溃时，你总能迅速拆解困难。你的世界里没有"做不到"，只有"还没找到对的方法"。你就是那根稳海神针，但偶尔，也请允许自己的发条松一松。',
-        good: '偶尔脱轨、允许报错',
-        bad: '过度复盘'
+    // ============ 结果库 ============
+    // 8 种常规状态（R/F × A/C × O/I 组合）+ 2 种隐藏彩蛋
+    const RESULTS = {
+      'R-A-O': {
+        code: 'P<0.05', emoji: '🏆', name: '2026 显著通关版', chip: '状态组合 R · A · O',
+        review: '你的 2026 主打一个"干啥都要跑出结果"，行程表排得比实验排期还满。辛苦了一整年，但别忘了，人生不是论文，不显著的日子也同样算数。',
+        rx: '去"心榜样"吸吸松弛感，2027 允许自己偶尔"不显著"。'
       },
-      B: {
-        letter: 'B',
-        name: '"观心"疗愈师',
-        emoji: '💗',
-        kicker: '你的2026年度人格鉴定',
-        state: '当前精神状态：随时准备散发母爱的赛博活菩萨。',
-        desc: '你的共情雷达在2026年转冒了烟！你有一颗无比柔软的心，总能敏锐捕捉到身边人的情绪低谷，并给予最温暖的拥抱。你是朋友们的"情绪充电宝"，但电量再大也有耗尽的时候。',
-        good: '关爱自己、拉黑消耗你的人',
-        bad: '深夜emo'
+      'R-A-I': {
+        code: 'CTRL+Z', emoji: '↩️', name: '2026 反复微调版', chip: '状态组合 R · A · I',
+        review: '这一年你在后台默默改了无数版方案、在脑内撤回了八百句没发出去的话。其实回头看，你每一步都走得很稳，不必对自己那么严苛。',
+        rx: '翻翻"心研路"《邮件礼仪指南》，别内耗啦，往前走就没那么可怕。'
       },
-      C: {
-        letter: 'C',
-        name: '"心生"力量派',
-        emoji: '💪',
-        kicker: '你的2026年度人格鉴定',
-        state: '当前精神状态：薛定谔的脆皮大学生，但在绝境中能一拳打爆地球。',
-        desc: '你的2026主打一个"命如野草，野火烧不尽"。虽然你可能无数次在心里怒吼"不干了"，但身体却诚实地把烂摊子收拾得干干净净。你的韧性和爆发力极其恐怖，是个披荆斩棘的实干家。',
-        good: '准点下班、享受胜利',
-        bad: '大包大揽'
+      'R-C-I': {
+        code: '404-OK', emoji: '🧘', name: '2026 冷静省电版', chip: '状态组合 R · C · I',
+        review: '别人以为你今年看破红尘，其实你只是开启了"低电量长续航"。用最理性的心态把风浪调成静音，稳稳当当走到了年底，这本身就是顶级本事。',
+        rx: '睡前刷刷"心科普"充充电，省电模式也能稳稳开进 2027。'
       },
-      D: {
-        letter: 'D',
-        name: '"向新"体验家',
-        emoji: '🌈',
-        kicker: '你的2026年度人格鉴定',
-        state: '当前精神状态：介于天才与显眼包之间，脑电波常年不在服务区。',
-        desc: '你的2026是一场没有剧本的即兴演出。你不按常理出牌，拒绝被规则定义。在死板的生活里，你总能发现奇奇怪怪的乐趣，你的直觉和创造力是你最宝贵的武器。',
-        good: '保持脑洞、大胆整活',
-        bad: '循规蹈矩'
+      'R-C-O': {
+        code: 'BUFF+1', emoji: '🧙', name: '2026 野生军师版', chip: '状态组合 R · C · O',
+        review: '2026 年你当了太多次宿舍和朋友圈的免费树洞，总能一眼看穿本质又温柔托住别人。新的一年，记得也把这份耐心和偏爱留给自己。',
+        rx: '你的观察力太适合来"特派记者"记录故事了，期待 2027 看见你！'
+      },
+      'F-A-O': {
+        code: 'DDL-er', emoji: '⏱️', name: '2026 压哨绝杀版', chip: '状态组合 F · A · O',
+        review: '你的 2026 全靠肾上腺素和最后一小时的奇迹续命，嘴上喊着"完蛋了"，手里却一次次完成了极限反杀。热烈、鲜活，永远在路上。',
+        rx: '2027 提前收好《飞跃手册》《卓越手册》，给小心脏留点缓冲吧！'
+      },
+      'F-A-I': {
+        code: 'EMO-GO', emoji: '🌦️', name: '2026 边哭边走版', chip: '状态组合 F · A · I',
+        review: '这一年你可能在深夜对着报错的代码、写不完的作业偷偷掉过眼泪，但天一亮照样把事漂亮地干完了。2026 的你，比自己想象中更坚韧。',
+        rx: '累了就来"特别策划"里躲一躲，以理观心永远接住你的心事。'
+      },
+      'F-C-O': {
+        code: 'CHILL', emoji: '🍹', name: '2026 微醺松弛版', chip: '状态组合 F · C · O',
+        review: '2026 年你的关键词是"来都来了，开心就好"，能把平淡的日常过成自带滤镜的喜剧片。谢谢你今年给身边人提供了这么多情绪价值。',
+        rx: '下一届 Psycshorts 大赛没你我不看，你的脑洞太值得被拍下来！'
+      },
+      'F-C-I': {
+        code: 'Zzz...', emoji: '😴', name: '2026 静音充电版', chip: '状态组合 F · C · I',
+        review: '2026 年你最大的成就是"保护好了自己的精神领地"。在晚霞、耳机、猫猫和独处的安静时光里，你其实已经悄悄长出了新的叶子。',
+        rx: '不用逼自己合群，2027 继续在"以理观心"的文字里安心栖息。'
+      },
+      'BUG-00': {
+        hidden: true, code: 'BUG-00', emoji: '👾', name: '2026 自由剧本版',
+        kicker: '你触发了隐藏彩蛋', chip: '隐藏款 · 不按套路出牌',
+        review: '恭喜你把心理系的年终问卷测出了 BUG！2026 年你拒绝被任何固定模板框住，不按常理出牌的随机彩蛋，就是你最迷人的地方。',
+        rx: '你不需要任何处方，2027 请继续按照自己的脚本野蛮生长！'
+      },
+      'XIN-10': {
+        hidden: true, gold: true, code: 'XIN-10', emoji: '👑', name: '2026 十载同频版',
+        kicker: '十周年限定彩蛋 · 稀有度 1%', chip: '隐藏款 · 十周年金色档案', rxLabel: '🎁 十周年彩蛋福利',
+        review: '稀有度 1%！在以理观心走过的第十年，你精准接住了我们的跨年暗号。谢谢你这一年的每一次阅读、停留与同行。',
+        rx: '十周年限定金色档案卡：带这张截图留言，抽文创欧气自动 +100%！'
       }
     };
 
+    // ============ 状态 ============
     const app = {
-      answers: {}
+      answers: {},  // { qid: { letter: 'A', value: 'O' } }
+      current: 0,
+      locked: false,
+      timer: null
     };
 
     const screens = {
@@ -662,12 +839,10 @@
       test: document.getElementById('test'),
       result: document.getElementById('result')
     };
-
-    const questionList = document.getElementById('questionList');
+    const qcardWrap = document.getElementById('qcardWrap');
     const progressBar = document.getElementById('progressBar');
     const progressText = document.getElementById('progressText');
-    const submitBtn = document.getElementById('submitBtn');
-    const testHint = document.getElementById('testHint');
+    const prevBtn = document.getElementById('prevBtn');
 
     function showScreen(name) {
       Object.entries(screens).forEach(([key, el]) => {
@@ -676,168 +851,211 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function renderQuestions() {
-      questionList.innerHTML = '';
-      questions.forEach((q, index) => {
-        const card = document.createElement('article');
-        card.className = 'question';
-        card.innerHTML = `
-          <div class="question-meta">
-            <div class="badge">第 ${index + 1} 题</div>
-            <div>Q${index + 1}</div>
+    function clearTimer() {
+      if (app.timer) { clearTimeout(app.timer); app.timer = null; }
+    }
+
+    // ============ 渲染题目 ============
+    function renderQuestion() {
+      clearTimer();
+      app.locked = false;
+      const q = QUESTIONS[app.current];
+      const ans = app.answers[q.id];
+
+      let titleHtml = '';
+      if (q.type === 'mystery') {
+        titleHtml = `<div class="q-title q-title-mystery">本题没有题目</div>`;
+      } else {
+        titleHtml = `<div class="q-title">${q.text}</div>`;
+      }
+      const subHtml = q.sub ? `<div class="q-sub">${q.sub}</div>` : '';
+
+      qcardWrap.innerHTML = `
+        <article class="qcard ${q.type === 'mystery' ? 'mystery-card' : ''}">
+          <div class="q-top">
+            <div class="badge">第 ${app.current + 1} 题 · ${q.badge}</div>
+            <div class="q-counter">${app.current + 1} / ${QUESTIONS.length}</div>
           </div>
-          <div class="question-title">${q.text}</div>
+          ${titleHtml}
+          ${subHtml}
           <div class="options">
             ${q.options.map(opt => {
-              const checked = app.answers[q.id] === opt.letter ? 'checked' : '';
+              const selected = ans && ans.letter === opt.letter ? 'selected' : '';
               return `
-                <label class="option">
-                  <input type="radio" name="${q.id}" value="${opt.letter}" ${checked} />
-                  <div class="option-code">${opt.letter}</div>
-                  <div>${opt.label}</div>
-                </label>
+                <button class="option-btn ${selected}" data-letter="${opt.letter}" data-value="${opt.value}">
+                  <span class="opt-letter">${opt.letter}</span>
+                  <span class="opt-text">${opt.label}</span>
+                </button>
               `;
             }).join('')}
           </div>
-        `;
-        questionList.appendChild(card);
+          <div class="q-reaction" id="qReaction"></div>
+        </article>
+      `;
+
+      qcardWrap.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => onSelect(btn));
       });
 
-      questionList.querySelectorAll('input[type="radio"]').forEach(input => {
-        input.addEventListener('change', (e) => {
-          app.answers[e.target.name] = e.target.value;
-          updateProgress();
-        });
-      });
-
+      prevBtn.disabled = app.current === 0;
       updateProgress();
     }
 
-    function updateProgress() {
-      const total = questions.length;
-      const done = questions.filter(q => app.answers[q.id] !== undefined).length;
-      const percent = total ? (done / total) * 100 : 0;
-      progressBar.style.width = `${percent}%`;
-      progressText.textContent = `${done} / ${total}`;
-      const complete = done === total && total > 0;
-      submitBtn.disabled = !complete;
-      testHint.textContent = complete
-        ? '都做完了。现在可以查收你的年度精神体检报告。'
-        : '4道全选完才会放行。凭第一直觉，别纠结。';
+    function showReaction(text) {
+      const el = document.getElementById('qReaction');
+      if (el) {
+        el.textContent = text;
+        el.classList.add('show');
+      }
     }
 
-    function computeCounts() {
-      const counts = { A: 0, B: 0, C: 0, D: 0 };
-      questions.forEach(q => {
-        const letter = app.answers[q.id];
-        if (letter) counts[letter] += 1;
-      });
-      return counts;
-    }
+    function onSelect(btn) {
+      if (app.locked) return;
+      const q = QUESTIONS[app.current];
 
-    function renderResult(forcedLetter) {
-      const counts = computeCounts();
-      const max = Math.max(counts.A, counts.B, counts.C, counts.D);
-      const winners = Object.keys(counts).filter(l => counts[l] === max);
+      btn.classList.add('selected');
+      const optionsBox = btn.closest('.options');
+      if (optionsBox) optionsBox.classList.add('locked');
+      app.locked = true;
 
-      let letter;
-      if (forcedLetter) {
-        letter = forcedLetter;
-      } else if (winners.length === 1) {
-        letter = winners[0];
-      } else {
-        renderTiePicker(winners, counts);
-        return;
+      app.answers[q.id] = { letter: btn.dataset.letter, value: btn.dataset.value };
+      updateProgress();
+
+      // Q10 选 C 的彩蛋反应
+      let delay = 240;
+      if (q.id === 'q10' && btn.dataset.letter === 'C') {
+        showReaction('👀 系统提示：检测到不按套路出牌的用户…正在为你调取隐藏档案…');
+        delay = 1300;
       }
 
-      renderType(TYPE_LIBRARY[letter], counts[letter]);
+      app.timer = setTimeout(() => {
+        app.timer = null;
+        if (app.current === QUESTIONS.length - 1) {
+          finish();
+        } else {
+          app.current += 1;
+          renderQuestion();
+        }
+      }, delay);
     }
 
-    function renderTiePicker(winners, counts) {
-      const layout = document.querySelector('.result-layout');
-      layout.innerHTML = `
-        <div class="tie-box">
-          <h3>🤔 多个选项票数相同！</h3>
-          <p>你的精神世界过于复杂，系统一时无法判断。<br>任选一个你更喜欢的看吧（成年人不做选择，也可以都点一遍）。</p>
-          <div class="tie-choices">
-            ${winners.map(l => `
-              <button class="tie-choice" data-letter="${l}">
-                <span class="tie-emoji">${TYPE_LIBRARY[l].emoji}</span>
-                <span class="tie-name">${TYPE_LIBRARY[l].name}</span>
-                <span class="tie-count">选了 ${counts[l]} 次 · 点击查看报告</span>
-              </button>
-            `).join('')}
-          </div>
-        </div>
-        <div class="note-box">
-          <h3>友情提示</h3>
-          <p>本测试仅供娱乐，别拿它当诊断、面试、相亲、分手、招魂、算命或人生判决书。</p>
-        </div>
-      `;
+    function updateProgress() {
+      const total = QUESTIONS.length;
+      const done = QUESTIONS.filter(q => app.answers[q.id] !== undefined).length;
+      const percent = total ? (done / total) * 100 : 0;
+      progressBar.style.width = `${percent}%`;
+      progressText.textContent = `灵魂拷问进度 ${done} / ${total}`;
+    }
 
-      layout.querySelectorAll('.tie-choice').forEach(btn => {
-        btn.addEventListener('click', () => renderResult(btn.dataset.letter));
+    // ============ 计分 ============
+    // 三个维度各 3 题，三局两胜：
+    // 应对方式（q3 q5 q7）：R / F
+    // 运转速率（q2 q4 q8）：A / C
+    // 记忆坐标（q1 q6 q9）：O / I
+    function dimWinner(ids, pair) {
+      let aCount = 0;
+      ids.forEach(id => {
+        const a = app.answers[id];
+        if (a && a.value === pair[0]) aCount += 1;
       });
-
-      showScreen('result');
+      return aCount >= 2 ? pair[0] : pair[1];
     }
 
-    function renderType(type, count) {
-      const layout = document.querySelector('.result-layout');
-      layout.innerHTML = `
-        <div class="result-hero">
-          <div class="poster-box">
-            <div class="poster-emoji">${type.emoji}</div>
-            <div class="poster-code">选${type.letter}最多</div>
+    function computeKey() {
+      const a = app.answers;
+      // 隐藏分支：Q10 选 C 直接触发（覆盖常规结果）
+      if (a.q10 && a.q10.value === 'C') {
+        return (a.q11 && a.q11.value === 'C') ? 'XIN-10' : 'BUG-00';
+      }
+      const RF = dimWinner(['q3', 'q5', 'q7'], ['R', 'F']);
+      const AC = dimWinner(['q2', 'q4', 'q8'], ['A', 'C']);
+      const OI = dimWinner(['q1', 'q6', 'q9'], ['O', 'I']);
+      return `${RF}-${AC}-${OI}`;
+    }
+
+    // ============ 结果 ============
+    function finish() {
+      const a = app.answers;
+      if (a.q10 && a.q11 && a.q10.value === 'C' && a.q11.value === 'C') {
+        showReaction('✨ 暗号吻合！十周年金色档案生成中…');
+        app.timer = setTimeout(() => {
+          app.timer = null;
+          renderResult();
+        }, 1000);
+      } else {
+        renderResult();
+      }
+    }
+
+    function renderResult() {
+      clearTimer();
+      const key = computeKey();
+      const r = RESULTS[key];
+      const posterClass = [r.gold ? 'gold' : '', r.hidden && !r.gold ? 'bug' : ''].filter(Boolean).join(' ');
+      const kicker = r.kicker || '你的 2026 年度状态代码';
+      const pill = r.gold ? '十周年限定' : (r.hidden ? '隐藏彩蛋' : '十周年企划');
+      const rxLabel = r.rxLabel || '💊 2027 以理观心专属处方';
+
+      document.getElementById('posterWrap').innerHTML = `
+        <div class="poster ${posterClass}">
+          <div class="poster-head">
+            <span class="poster-brand">ZJU 以理观心 · 2026 年度档案</span>
+            <span class="poster-pill">${pill}</span>
           </div>
-
-          <div class="type-box">
-            <div class="type-kicker">${type.kicker}</div>
-            <div class="type-name">${type.name}</div>
-            <div class="match">${type.letter} × ${count} 次</div>
-            <div class="type-subname">${type.state}</div>
+          <div class="poster-emoji">${r.emoji}</div>
+          <div class="poster-kicker">${kicker}</div>
+          <div class="poster-code">${r.code}</div>
+          <div class="poster-chip">${r.chip}</div>
+          <div class="poster-name">
+            <span class="pn-label">你的 2026 年度剧本</span>
+            <div class="poster-name-text">${r.name}</div>
           </div>
-        </div>
-
-        <div class="analysis-box">
-          <h3>人格侧写</h3>
-          <p>${type.desc}</p>
-        </div>
-
-        <div class="advice-box">
-          <h3>2027年度医嘱</h3>
-          <div class="advice-list">
-            <div class="advice-item">
-              <span class="advice-tag good">2027 宜</span>
-              <span>${type.good}</span>
-            </div>
-            <div class="advice-item">
-              <span class="advice-tag bad">2027 忌</span>
-              <span>${type.bad}</span>
-            </div>
+          <div class="poster-sec">
+            <h4>📋 年度总结锐评</h4>
+            <p>${r.review}</p>
           </div>
-        </div>
-
-        <div class="note-box">
-          <h3>友情提示</h3>
-          <p>本测试仅供娱乐，别拿它当诊断、面试、相亲、分手、招魂、算命或人生判决书。</p>
+          <div class="poster-sec rx">
+            <h4>${rxLabel}</h4>
+            <p>${r.rx}</p>
+          </div>
+          <div class="poster-guide">长按识别，生成你的 2026 年度状态档案（含十周年隐藏款）</div>
+          <div class="qr-box">
+            <div class="qr-ph">公众号<br>二维码</div>
+            <div class="qr-text">关注 ZJU 以理观心<br>查收更多"心"内容</div>
+          </div>
         </div>
       `;
 
       showScreen('result');
     }
 
+    // ============ 按钮事件 ============
     function startTest() {
       app.answers = {};
-      renderQuestions();
+      app.current = 0;
+      app.locked = false;
+      clearTimer();
+      renderQuestion();
       showScreen('test');
     }
 
     document.getElementById('startBtn').addEventListener('click', startTest);
-    document.getElementById('backIntroBtn').addEventListener('click', () => showScreen('intro'));
-    document.getElementById('submitBtn').addEventListener('click', () => renderResult());
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (app.current > 0) {
+        clearTimer();
+        app.current -= 1;
+        renderQuestion();
+      }
+    });
+    document.getElementById('homeBtn').addEventListener('click', () => {
+      clearTimer();
+      showScreen('intro');
+    });
     document.getElementById('restartBtn').addEventListener('click', startTest);
-    document.getElementById('toTopBtn').addEventListener('click', () => showScreen('intro'));
+    document.getElementById('toTopBtn').addEventListener('click', () => {
+      clearTimer();
+      showScreen('intro');
+    });
   </script>
 
 </body>
