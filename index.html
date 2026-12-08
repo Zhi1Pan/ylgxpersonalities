@@ -624,7 +624,7 @@
         <h1>2026 年度"观心"档案</h1>
         <p class="sub">翻开 2026 记忆相册，1 分钟查收你的年度状态代码 && 2027 观心处方！！</p>
         <div class="hero-meta">
-          <span class="chip">📝 共 11 题 · 约 1.5 分钟</span>
+          <span class="chip">📝 最多 11 题 · 约 1.5 分钟</span>
           <span class="chip">🥚 内含 2 个隐藏彩蛋</span>
         </div>
         <p class="secret-line">量表编号：YLGX-10 · 第十版 · 内部资料 · 阅后即焚</p>
@@ -696,8 +696,8 @@
         id: 'q3', badge: '聊天高频词',
         text: '如果统计 2026 年微信聊天记录里发得最多的一句话，大概率是：',
         options: [
-          { letter: 'A', value: 'R', label: '"收到 / 没问题 / 我查一下怎么解决 / 稳妥"' },
-          { letter: 'B', value: 'F', label: '"救命啊 / 笑死我了 / 我真的会谢 / 抱抱你"' }
+          { letter: 'A', value: 'R', label: '收到 / 没问题 / 我查一下怎么解决 / 稳妥' },
+          { letter: 'B', value: 'F', label: '救命啊 / 笑死我了 / 我真的会谢 / 抱抱你' }
         ]
       },
       {
@@ -755,16 +755,16 @@
         options: [
           { letter: 'A', value: 'A', label: '点 A，把 2026 的所有水逆和烦恼一键清空' },
           { letter: 'B', value: 'B', label: '点 B，把 2026 的所有好运和小确幸打包带进 2027' },
-          { letter: 'C', value: 'C', label: '我偏不按套路点，我就想看看点 C 会掉出什么彩蛋（触发隐藏分支前置条件）' }
+          { letter: 'C', value: 'C', label: '我偏不按套路点，我就想看看点 C 会掉出什么彩蛋' }
         ]
       },
       {
         id: 'q11', badge: '跨年彩蛋',
         text: '零点钟声响起前，"以理观心"往你的 2026 记忆胶囊里塞了一张纸条，你最想抽到哪一句？',
         options: [
-          { letter: 'A', value: 'A', label: '"放心，你 2027 年的每一次认真尝试，都会迎来属于你的 p < 0.05（惊喜显著）！"' },
-          { letter: 'B', value: 'B', label: '"这一年辛苦了，2027 年允许你随时按下暂停键，不必时刻紧绷。"' },
-          { letter: 'C', value: 'C', label: '"嘘——你触发了以理观心十周年秘密暗号：谢谢你，在我们的第十年依然同行。"（配合 Q10 选 C 触发十周年限定彩蛋）' }
+          { letter: 'A', value: 'A', label: '放心，你 2027 年的每一次认真尝试，都会迎来属于你的 p < 0.05（惊喜显著）！' },
+          { letter: 'B', value: 'B', label: '这一年辛苦了，2027 年允许你随时按下暂停键，不必时刻紧绷。' },
+          { letter: 'C', value: 'C', label: '愿以理观心陪你走过下一个十年，岁岁常安。' }
         ]
       }
     ];
@@ -813,13 +813,13 @@
         rx: '蓄满能量的日子终会绽放！2027 愿你在"以理观心"的字里行间收获丰盈与宁静，按自己的节奏向阳生长！！'
       },
       'BUG-00': {
-        hidden: true, code: 'BUG-00', emoji: '👾', name: '2026 自由剧本版',
+        hidden: true, code: 'BUG-00', emoji: '👾', name: '反套路彩蛋玩家',
         kicker: '你触发了隐藏彩蛋', chip: '隐藏款 · 不按套路出牌',
         review: '恭喜你把年终问卷测出了 BUG！2026 年的你自带无限可能，不被任何常规模板设限，每一次跳出框架的奇思妙想，都在为生活解锁全新的精彩副本！',
         rx: '2027 请继续按照自己的脚本野蛮生长！'
       },
       'XIN-10': {
-        hidden: true, gold: true, code: 'XIN-10', emoji: '👑', name: '2026 十载同频版',
+        hidden: true, gold: true, code: 'XIN-10', emoji: '👑', name: '十载同频观心人',
         kicker: '十周年限定彩蛋 · 稀有度 1%', chip: '隐藏款 · 十周年金色档案', rxLabel: '🎁 十周年彩蛋福利',
         review: '双向奔赴！在"以理观心"走过的第十年，你精准接住了我们的跨年暗号。谢谢你这一年的每一次阅读、停留与同行，因为有你，我们的第十年才格外温暖闪亮！',
         rx: '十年，感谢你数次来到以理观心。快快带这张截图留言，把新年第一份惊喜文创带回家吧！'
@@ -874,7 +874,7 @@
         <article class="qcard ${q.type === 'mystery' ? 'mystery-card' : ''}">
           <div class="q-top">
             <div class="badge">第 ${app.current + 1} 题 · ${q.badge}</div>
-            <div class="q-counter">${app.current + 1} / ${QUESTIONS.length}</div>
+            <div class="q-counter">${app.current + 1} / ${getTotal()}</div>
           </div>
           ${titleHtml}
           ${subHtml}
@@ -932,6 +932,14 @@
         app.timer = null;
         if (app.current === QUESTIONS.length - 1) {
           finish();
+        } else if (q.id === 'q10') {
+          // 第 11 题是隐藏题：只有第 10 题选 C 才出现，否则直接出结果
+          if (app.answers.q10 && app.answers.q10.value === 'C') {
+            app.current += 1;
+            renderQuestion();
+          } else {
+            finish();
+          }
         } else {
           app.current += 1;
           renderQuestion();
@@ -939,8 +947,14 @@
       }, delay);
     }
 
+    function getTotal() {
+      // 选 C 的人才会遇到第 11 题隐藏题
+      const a = app.answers;
+      return (a.q10 && a.q10.value === 'C') ? QUESTIONS.length : QUESTIONS.length - 1;
+    }
+
     function updateProgress() {
-      const total = QUESTIONS.length;
+      const total = getTotal();
       const done = QUESTIONS.filter(q => app.answers[q.id] !== undefined).length;
       const percent = total ? (done / total) * 100 : 0;
       progressBar.style.width = `${percent}%`;
