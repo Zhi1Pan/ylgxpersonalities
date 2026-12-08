@@ -9,18 +9,18 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📋</text></svg>" />
   <style>
     :root {
-      --bg: #f6faf6;
+      --bg: #fdf5ef;
       --panel: #ffffff;
-      --text: #1e2a22;
-      --muted: #6a786f;
-      --line: #dbe8dd;
-      --soft: #edf6ef;
-      --accent: #6c8d71;
-      --accent-strong: #4d6a53;
+      --text: #45241e;
+      --muted: #9c7c70;
+      --line: #f2dfd5;
+      --soft: #fdeee5;
+      --accent: #d2604a;
+      --accent-strong: #b93a2e;
       --gold: #b98a2f;
       --gold-soft: #faf3df;
       --gold-line: #e7d3a2;
-      --shadow: 0 16px 40px rgba(47, 73, 55, 0.08);
+      --shadow: 0 16px 40px rgba(122, 48, 32, 0.09);
       --radius: 22px;
     }
 
@@ -29,7 +29,7 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background:
-        radial-gradient(circle at top left, #f8fff8 0, #f6faf6 36%, #f2f7f3 100%);
+        radial-gradient(circle at top left, #fff8f2 0, #fdf5ef 36%, #fdefe6 100%);
       color: var(--text);
       min-height: 100vh;
     }
@@ -64,7 +64,7 @@
       width: 180px;
       height: 180px;
       border-radius: 50%;
-      background: linear-gradient(180deg, rgba(127, 165, 134, 0.18), rgba(127, 165, 134, 0.02));
+      background: linear-gradient(180deg, rgba(226, 140, 100, 0.22), rgba(226, 140, 100, 0.03));
       pointer-events: none;
     }
 
@@ -144,7 +144,7 @@
       color: #fff;
       padding: 14px 24px;
       border-radius: 14px;
-      box-shadow: 0 12px 30px rgba(77, 106, 83, 0.18);
+      box-shadow: 0 12px 30px rgba(185, 58, 46, 0.22);
       font-weight: 700;
       font-size: 16px;
     }
@@ -193,7 +193,7 @@
       flex: 1;
       min-width: 220px;
       height: 10px;
-      background: #edf3ee;
+      background: #f6e9e0;
       border-radius: 999px;
       overflow: hidden;
       position: relative;
@@ -202,7 +202,7 @@
       display: block;
       width: 0;
       height: 100%;
-      background: linear-gradient(90deg, #97b59c, #5b7a62);
+      background: linear-gradient(90deg, #e8a187, #c14b3a);
       border-radius: inherit;
       transition: width .22s ease;
     }
@@ -216,13 +216,13 @@
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 20px;
-      background: linear-gradient(180deg, #ffffff, #fbfdfb);
+      background: linear-gradient(180deg, #ffffff, #fff7f2);
       animation: fadeUp .3s ease;
     }
     .qcard.mystery-card {
       border-style: dashed;
-      border-color: #c3d8c8;
-      background: linear-gradient(180deg, #ffffff, #f7fbf8);
+      border-color: #eccfc0;
+      background: linear-gradient(180deg, #ffffff, #fff7f2);
     }
 
     @keyframes fadeUp {
@@ -291,13 +291,13 @@
       transition: border-color .16s ease, background .16s ease, transform .16s ease, box-shadow .16s ease;
     }
     .option-btn:hover {
-      border-color: #bcd0c1;
-      background: #f8fcf9;
+      border-color: #eccab9;
+      background: #fff9f5;
     }
     .option-btn.selected {
       border-color: var(--accent);
-      background: #f2f8f3;
-      box-shadow: 0 6px 16px rgba(77, 106, 83, 0.12);
+      background: #fdf0e9;
+      box-shadow: 0 6px 16px rgba(185, 58, 46, 0.15);
     }
     .option-btn .opt-letter {
       flex-shrink: 0;
@@ -361,7 +361,7 @@
     .poster {
       border: 1px solid var(--line);
       border-radius: 20px;
-      background: linear-gradient(180deg, #ffffff, #f7fbf8);
+      background: linear-gradient(180deg, #ffffff, #fff8f3);
       box-shadow: var(--shadow);
       padding: 24px 22px 20px;
       position: relative;
@@ -376,12 +376,12 @@
       width: 150px;
       height: 150px;
       border-radius: 50%;
-      background: linear-gradient(180deg, rgba(127, 165, 134, 0.12), rgba(127, 165, 134, 0.01));
+      background: linear-gradient(180deg, rgba(226, 140, 100, 0.16), rgba(226, 140, 100, 0.02));
       pointer-events: none;
     }
     .poster.gold {
       border: 1.5px solid var(--gold-line);
-      background: linear-gradient(160deg, #fffdf5, #fdf3d7);
+      background: linear-gradient(160deg, #fff8e4, #f7e8b8);
       box-shadow: 0 16px 40px rgba(185, 138, 47, 0.18);
     }
     .poster.gold::after {
@@ -515,7 +515,7 @@
       font-size: 14.5px;
       line-height: 1.9;
     }
-    .poster-sec.rx { background: var(--soft); border-color: #cfe3d5; }
+    .poster-sec.rx { background: var(--soft); border-color: #f1d5c7; }
     .poster.gold .poster-sec.rx {
       background: var(--gold-soft);
       border-color: var(--gold-line);
@@ -545,7 +545,7 @@
     .qr-ph {
       width: 68px;
       height: 68px;
-      border: 1px dashed #b9cdbf;
+      border: 1px dashed #e3c4b4;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -554,7 +554,7 @@
       font-size: 11px;
       color: var(--muted);
       line-height: 1.5;
-      background: #fbfdfb;
+      background: #fffaf6;
       flex-shrink: 0;
     }
     .qr-img {
